@@ -1,89 +1,45 @@
-
-import React from "react";
 import Link from "@/muftlo/next/link";
-import { motion } from "framer-motion";
-import { BlogHero } from "@/muftlo/Blog/BlogSection";
-import { getSiteMedia } from "@/muftlo/site-media";
+import { ArrowRight } from "lucide-react";
+import { posts } from "@/muftlo/Blog/blog-data";
+
+function Card({ post, imageFirst, featured }) {
+  const img = (
+    <div className="overflow-hidden rounded-xl">
+      <img src={post.cover} alt={post.title} loading="lazy"
+        className="h-52 w-full object-cover grayscale transition duration-500 group-hover:grayscale-0 group-hover:scale-105" />
+    </div>
+  );
+  const text = (
+    <div className={`rounded-xl border p-5 ${featured ? "border-brand-navy/20 bg-brand-orange" : "border-ink/10 bg-paper"}`}>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ink/60">{post.category} · {post.date}</p>
+      <h3 className="font-display text-xl font-semibold leading-snug text-ink">{post.title}</h3>
+      <div className="my-3 h-px bg-ink/15" />
+      <p className="line-clamp-3 font-serif text-sm text-ink/70">{post.excerpt}</p>
+      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">Read more <ArrowRight className="h-4 w-4" /></span>
+    </div>
+  );
+  return (
+    <Link href={`/blog/${post.slug}`}
+      className={`group flex flex-col gap-3 rounded-2xl p-3 transition ${featured ? "bg-brand-orange" : "bg-ink/5 hover:bg-ink/10"}`}>
+      {imageFirst ? <>{img}{text}</> : <>{text}{img}</>}
+    </Link>
+  );
+}
 
 export default function BlogsPage() {
-  const blogs = [
-    {
-      title: "R&D Software Solutions: Your Creative Digital Growth Partner",
-      desc: "R&D Software Solutions blends creativity with smart digital strategies to boost your brand online. Reach the right audience, grow faster, and turn ideas into measurable success.",
-      img: getSiteMedia("muftloBlog.jpg"),
-      slug: "muftlo-digital-growth",
-    },
-    {
-      title: "Top Digital Marketing Services That Boost Leads & Sales",
-      desc: "In today’s competitive digital world, having an online presence is not enough. What you need is a marketing system that consistently generates quality leads, improves brand visibility, and turns visitors into paying customers.",
-      img: getSiteMedia("Anton Tkachev.jpg"),
-      slug: "top-digital-marketing-services",
-    },
-    {
-      title: "Why Every Industry Needs Professional Digital Marketing",
-      desc: "No matter what business you run real estate, e-commerce, healthcare, finance, education, hospitality, or retail your audience lives online. This makes digital marketing not just an option, but a business necessity.",
-      img: getSiteMedia("Best Digital Marketing.jpg"),
-      slug: "importance-of-digital-marketing",
-    },
-  ];
-
   return (
-    <main className="min-h-screen w-full text-white">
-      <BlogHero
-        title="Blogs"
-        imageSrc={getSiteMedia("blog-hero.jpg")}
-        imageAlt="Person writing a blog post"
-      />
-
-      <div className="max-w-7xl mx-auto mt-20 mb-20 px-6 md:px-10">
-        <div className="grid md:grid-cols-3 gap-10">
-          {blogs.map((blog, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden bg-white/5 border border-white/10 
-                         backdrop-blur-sm hover:bg-white/10 hover:border-white/20 
-                         transition-all duration-500 shadow-[0_0_15px_rgba(255,255,255,0.05)]"
-            >
-              <div className="relative w-full aspect-[16/10] overflow-hidden group">
-                <img
-                  src={blog.img}
-                  alt={blog.title}
-                  className="object-cover w-full h-full group-hover:scale-110 
-                             transition-transform duration-700 ease-out"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t 
-                                from-black/70 via-black/10 to-transparent opacity-80"
-                ></div>
-              </div>
-
-              <div className="p-6 flex flex-col justify-between min-h-[240px]">
-                <div>
-                  <h3 className="text-xl font-semibold mb-3 text-gray-100 leading-snug">
-                    {blog.title}
-                  </h3>
-
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {blog.desc}
-                  </p>
-                </div>
-
-                <Link
-                  href={`/blog/${blog.slug}`}
-                  className="inline-block self-start border border-gray-500 text-gray-200 
-                             px-4 py-2 rounded-lg hover:bg-white hover:text-black 
-                             transition-all duration-300 mt-4"
-                >
-                  Read More →
-                </Link>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <main className="min-h-screen bg-paper px-6 pb-24 pt-32 text-ink md:px-10">
+      <header className="mx-auto max-w-3xl text-center">
+        <p className="mb-3 inline-flex items-center gap-2 text-sm font-medium">
+          <span className="h-3 w-5 rounded-full bg-brand-orange" /> Our Journal
+        </p>
+        <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">Insights to Grow Your Brand</h1>
+        <p className="mt-4 font-serif text-lg text-ink/70">Guides and stories on marketing, web and production from the R&D desk.</p>
+      </header>
+      <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
+        {posts.map((p, i) => (
+          <Card key={p.slug} post={p} imageFirst={i % 3 !== 1} featured={i === 1} />
+        ))}
       </div>
     </main>
   );

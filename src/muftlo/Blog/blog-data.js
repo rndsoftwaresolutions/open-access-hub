@@ -1,0 +1,130 @@
+import { getSiteMedia } from "@/muftlo/site-media";
+
+// One object per post. Body is a list of blocks rendered by the article page:
+// p | h2 | h3 | quote | highlight | image | list
+const base = (o) => ({ author: "R&D Software Solutions Editorial", readTime: "6 min read", ...o });
+
+export const posts = [
+  base({
+    slug: "muftlo-digital-growth",
+    category: "Agency Story",
+    title: "R&D Software Solutions: Your Creative Digital Growth Partner",
+    excerpt: "How a team built from inside the industry is redefining outcome-driven marketing for Indian brands.",
+    date: "01 Dec 2025",
+    cover: getSiteMedia("muftloBlog.jpg"),
+    body: [
+      { type: "p", text: "What if your marketing agency didn't just run ads, but understood your business like a partner? R&D Software Solutions was born from that question — and today it powers growth for brands across real estate, hospitality, healthcare and retail." },
+      { type: "h2", text: "Built from the inside out" },
+      { type: "p", text: "Our founders spent years inside agencies watching templated strategies fail. The fix was simple to describe and hard to execute: pair creative thinking with measurable, outcome-first execution." },
+      { type: "quote", text: "Marketing should be judged by the customers it brings in, not the reports it produces.", cite: "R&D Software Solutions Founding Team" },
+      { type: "h3", text: "The problem we set out to solve" },
+      { type: "p", text: "Brands were paying for activity, not results. We rebuilt the process around leads, revenue and long-term brand equity.", link: { label: "See our services", href: "/services" } },
+      { type: "image", src: getSiteMedia("marketing-promotional-campaign.jpg"), caption: "Campaign planning session at our studio." },
+      { type: "h2", text: "Our 360° universe of services" },
+      { type: "list", items: ["Digital Marketing: SMM, SEO, SEM and influencer marketing", "Performance ads and analytics", "Websites, landing pages and UI/UX", "Photo and video production"] },
+      { type: "highlight", title: "Key takeaway", text: "Choose a partner that ties every rupee of spend to a business outcome you can measure." },
+    ],
+    faq: [
+      { q: "What services does R&D Software Solutions offer?", a: "Digital marketing, performance ads, websites, UI/UX, influencer marketing and content production." },
+      { q: "What makes you different?", a: "We are strategy-focused, creative, fast, and report on measurable results." },
+      { q: "Which industries do you serve?", a: "Real estate, education, hospitality, lifestyle, beauty, healthcare and more." },
+      { q: "How can I work with you?", a: "Reach out through our contact page, email or social media." },
+    ],
+  }),
+  base({
+    slug: "top-digital-marketing-services",
+    category: "Growth",
+    title: "Top Digital Marketing Services That Boost Leads & Sales",
+    excerpt: "The channels delivering the strongest ROI right now — and how to combine them.",
+    date: "05 Dec 2025",
+    cover: getSiteMedia("Anton Tkachev.jpg"),
+    body: [
+      { type: "p", text: "Digital marketing is evolving fast. If your business wants quick results, these services deliver the strongest return this year." },
+      { type: "h2", text: "1. Performance marketing" },
+      { type: "p", text: "Google Ads and Meta Ads continue to deliver the fastest results through intent-based targeting and clear analytics." },
+      { type: "h2", text: "2. SEO is still king" },
+      { type: "p", text: "SEO remains the best long-term strategy for organic growth, compounding traffic month after month." },
+      { type: "quote", text: "Paid ads rent attention. SEO owns it.", cite: "Growth Desk" },
+      { type: "h2", text: "3. Social media ads" },
+      { type: "p", text: "Instagram, Facebook and YouTube ads reach tightly targeted audiences within days.", link: { label: "Talk to our team", href: "/contact" } },
+      { type: "highlight", title: "Typical timelines", text: "PPC: same week · Social ads: 7–14 days · SEO: 3–6 months · Content: 60–90 days." },
+    ],
+    faq: [
+      { q: "Which service gives the fastest leads?", a: "Google Ads and Meta Ads give near-immediate results." },
+      { q: "Is SEO still effective?", a: "Yes — it remains the highest-ROI long-term channel." },
+      { q: "How much do services cost?", a: "Packages start from ₹10,000 to ₹1,00,000+ per month depending on scope." },
+    ],
+  }),
+  base({
+    slug: "importance-of-digital-marketing",
+    category: "Strategy",
+    title: "Why Every Industry Needs Professional Digital Marketing",
+    excerpt: "Your audience lives online. Here's why visibility is now a business necessity.",
+    date: "06 Dec 2025",
+    cover: getSiteMedia("Best Digital Marketing.jpg"),
+    body: [
+      { type: "p", text: "Every business, small or large, survives on visibility. Digital marketing makes sure the right customers find you at the right time." },
+      { type: "h2", text: "Digital presence equals business growth" },
+      { type: "p", text: "Customers search online before they buy. Being visible there is no longer optional." },
+      { type: "quote", text: "If they can't find you online, they'll find your competitor.", cite: "Strategy Desk" },
+      { type: "h2", text: "Industries benefiting the most" },
+      { type: "list", items: ["Real estate", "Healthcare", "Education", "Retail and e-commerce", "Hospitality and finance"] },
+      { type: "highlight", title: "First step", text: "Build a website, set up social profiles, then start SEO and paid ads with expert help." },
+    ],
+    faq: [
+      { q: "Is digital marketing cost-effective?", a: "Yes — it is more measurable and usually better ROI than traditional media." },
+      { q: "Can it help small businesses?", a: "Absolutely. Even small budgets can generate targeted leads." },
+    ],
+  }),
+  base({
+    slug: "seo-playbook",
+    category: "SEO",
+    title: "The Practical SEO Playbook for Local Businesses",
+    excerpt: "Rank in your city with a simple checklist: profile, pages, reviews and links.",
+    date: "10 Dec 2025",
+    cover: getSiteMedia("Cover.Search-engine-marketing.jpg"),
+    body: [
+      { type: "p", text: "Local SEO is the cheapest way to win nearby customers. It rewards consistency more than budget." },
+      { type: "h2", text: "Start with your business profile" },
+      { type: "p", text: "Complete every field, add real photos, and post weekly updates." },
+      { type: "quote", text: "Reviews are the new word of mouth.", cite: "SEO Desk" },
+      { type: "list", items: ["One page per service and location", "Fast, mobile-first website", "Steady flow of genuine reviews"] },
+      { type: "highlight", title: "Pro tip", text: "Reply to every review — search engines and customers both notice." },
+    ],
+    faq: [{ q: "How long does local SEO take?", a: "Most businesses see movement in 6–12 weeks." }],
+  }),
+  base({
+    slug: "video-content-that-sells",
+    category: "Production",
+    title: "Video Content That Actually Sells",
+    excerpt: "Short-form, behind-the-scenes and testimonials: the formats converting best.",
+    date: "14 Dec 2025",
+    cover: getSiteMedia("video-production-crew.jpg"),
+    body: [
+      { type: "p", text: "Video is the most persuasive format online — when it is planned around one clear message." },
+      { type: "h2", text: "Hook in the first two seconds" },
+      { type: "p", text: "Open with the outcome, not the logo." },
+      { type: "quote", text: "People don't skip ads. They skip boring ones.", cite: "Production Desk" },
+      { type: "highlight", title: "Format mix", text: "60% short reels, 30% testimonials, 10% brand films." },
+    ],
+    faq: [{ q: "Do you shoot on location?", a: "Yes, our crew handles shoots end to end." }],
+  }),
+  base({
+    slug: "building-websites-that-convert",
+    category: "Web",
+    title: "Building Websites That Convert Visitors Into Customers",
+    excerpt: "Speed, clarity and one obvious next step — the anatomy of a high-converting site.",
+    date: "18 Dec 2025",
+    cover: getSiteMedia("webDev.jpg"),
+    body: [
+      { type: "p", text: "A beautiful website that doesn't convert is an expensive brochure." },
+      { type: "h2", text: "One page, one goal" },
+      { type: "p", text: "Every page should lead to a single action: call, book or buy.", link: { label: "Explore our products", href: "/products" } },
+      { type: "quote", text: "Clarity beats cleverness every time.", cite: "Web Desk" },
+      { type: "highlight", title: "Benchmark", text: "Aim for pages that load in under two seconds on mobile." },
+    ],
+    faq: [{ q: "How long does a website take?", a: "Typically 3–6 weeks depending on scope." }],
+  }),
+];
+
+export const getPost = (slug) => posts.find((p) => p.slug === slug);

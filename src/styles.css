@@ -235,3 +235,10 @@ select option {
   .home-service-card, .home-service-description, .home-service-image { transition: none; }
   .home-project-card { position: relative; top: auto; }
 }
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --color-paper: #f6f1e7;
+  --color-ink: #1a1a1a;
+}
