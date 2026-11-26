@@ -14,16 +14,267 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_invitations: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      blog_posts: {
+        Row: {
+          author: string
+          body: Json
+          category: string
+          cover: string
+          date: string
+          excerpt: string
+          faq: Json
+          id: string
+          published: boolean
+          read_time: string
+          seo_description: string
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string
+          body?: Json
+          category?: string
+          cover?: string
+          date?: string
+          excerpt?: string
+          faq?: Json
+          id?: string
+          published?: boolean
+          read_time?: string
+          seo_description?: string
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          body?: Json
+          category?: string
+          cover?: string
+          date?: string
+          excerpt?: string
+          faq?: Json
+          id?: string
+          published?: boolean
+          read_time?: string
+          seo_description?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          audience: Json
+          badge: string
+          cover: string
+          description: string
+          features: Json
+          id: string
+          name: string
+          presentation: Json
+          published: boolean
+          slug: string
+          sort_order: number
+          stats: Json
+          summary: string
+          tagline: string
+          tags: Json
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          badge?: string
+          cover?: string
+          description?: string
+          features?: Json
+          id?: string
+          name: string
+          presentation?: Json
+          published?: boolean
+          slug: string
+          sort_order?: number
+          stats?: Json
+          summary?: string
+          tagline?: string
+          tags?: Json
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          badge?: string
+          cover?: string
+          description?: string
+          features?: Json
+          id?: string
+          name?: string
+          presentation?: Json
+          published?: boolean
+          slug?: string
+          sort_order?: number
+          stats?: Json
+          summary?: string
+          tagline?: string
+          tags?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string
+          created_at: string
+          display_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string
+          created_at?: string
+          display_name?: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_sections: {
+        Row: {
+          content: Json
+          id: string
+          page: string
+          published: boolean
+          section: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          content?: Json
+          id?: string
+          page: string
+          published?: boolean
+          section: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          content?: Json
+          id?: string
+          page?: string
+          published?: boolean
+          section?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          avatar: string
+          company: string
+          company_logo: string
+          id: string
+          name: string
+          published: boolean
+          quote: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          avatar?: string
+          company?: string
+          company_logo?: string
+          id?: string
+          name: string
+          published?: boolean
+          quote: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          avatar?: string
+          company?: string
+          company_logo?: string
+          id?: string
+          name?: string
+          published?: boolean
+          quote?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +401,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "editor"],
+    },
   },
 } as const

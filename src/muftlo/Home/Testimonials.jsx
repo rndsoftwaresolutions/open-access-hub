@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const testimonials = [
+export const testimonials = [
   {
     quote:
       "We partnered with R&D Software Solutions for a complete 360° marketing solution, and they delivered exactly what we needed. Their dedication and results-driven work have been outstanding.",
