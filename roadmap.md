@@ -1,0 +1,14 @@
+# Project roadmap
+
+- [x] Inspect the uploaded archive and record its detected capabilities.
+- [x] Preserve the source design system and bring over shared site modules and media.
+- [x] Add all source public pages and page-specific metadata.
+- [x] Fix the imported-page type declarations and resolve unavailable image references.
+- [x] Verify public routes, all three blog articles, the contact form handoff, and a 390px phone viewport.
+- [x] Update the migration ledger with verified work and remaining external checks.
+- [x] About opening screen: remove spinning R&D badge and redesign the "What we do" card.
+- [x] Products page in the nav with a card per product and a detail page each (R&D Suite = billing & client management, Agency Hub = for marketing companies, Communication Channel = internal team management).
+- [ ] Publish the site — blocked because the release was declined.
+- [x] Match the home services expanding cards to the first video.
+- [x] Match the home projects scroll-stacking animation to the second video and verify both sections.
+- [ ] Replace both pre-footer card rows with the reference's rising overlapping photo cards and verify motion.
