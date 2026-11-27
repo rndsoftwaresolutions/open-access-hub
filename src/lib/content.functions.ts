@@ -1,10 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 const mediaPrefix = "site-media/";
 
-async function resolveMedia(client: ReturnType<typeof createClient<Database>>, value: unknown): Promise<unknown> {
+async function resolveMedia(client: ReturnType<typeof createClient<Database>>, value: unknown): Promise<Json> {
   if (typeof value === "string" && value.startsWith(mediaPrefix)) {
     const path = value.slice(mediaPrefix.length);
     const { data } = await client.storage.from("site-media").createSignedUrl(path, 3600);
@@ -17,7 +17,7 @@ async function resolveMedia(client: ReturnType<typeof createClient<Database>>, v
     );
     return Object.fromEntries(entries);
   }
-  return value;
+  return value as Json;
 }
 
 export const getPublicSiteContent = createServerFn({ method: "GET" }).handler(async () => {

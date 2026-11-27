@@ -14,8 +14,10 @@ import WorkflowSection from "@/muftlo/About/aboutPipeline";
 import AboutHero from "@/muftlo/About/AboutHero";
 import FounderSection from "@/muftlo/About/FounderSection";
 import { getSiteMedia } from "@/muftlo/site-media";
+import { usePageSection } from "@/muftlo/SiteContent";
 
 export default function AboutPage() {
+  const { content: intro } = usePageSection("about", "intro");
   const [visibleSections, setVisibleSections] = useState(new Set());
   const sectionRefs = useRef({});
   const [mousePosition, setMousePosition] = useState();
@@ -93,32 +95,20 @@ export default function AboutPage() {
             }`}
           >
             <h2 className="text-3xl md:text-5xl font-extrabold mb-3 md:mb-6 leading-tight">
-              <span className="text-blue-600">About</span>{" "}
-              <span className="text-white">Us</span>
+              <span className="text-blue-600">{intro.eyebrow}</span>{" "}
+              <span className="text-white">{intro.title}</span>
             </h2>
 
             <p className="text-gray-300 leading-relaxed mb-6">
-              <span className="font-extrabold text-blue-600 text-xl">
-                R&D Software Solutions
-              </span>{" "}
-              started with a passion for creativity and a vision to transform
-              digital storytelling. What began as an idea soon turned into a
-              mission: helping businesses engage meaningfully, build identity,
-              and grow through powerful digital strategies.
+              {intro.paragraphOne}
             </p>
 
             <p className="text-gray-300 leading-relaxed mb-8">
-              At R&D Software Solutions, we combine innovation, strategic thinking, and
-              data-driven insights with bold creativity. We believe marketing
-              should be effortless, smart, and genuinely transformative.
+              {intro.paragraphTwo}
             </p>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-3">
-                {[
-                  "Passionate about client success",
-                  "Building brand relationships",
-                  "Driven by creativity",
-                ].map((point, i) => (
+                {intro.points.slice(0, 3).map((point, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="min-w-2 min-h-2 mt-2 bg-blue-600 rounded-full"></div>
                     <p className="text-gray-300 text-sm">{point}</p>
@@ -127,11 +117,7 @@ export default function AboutPage() {
               </div>
 
               <div className="space-y-3">
-                {[
-                  "Crafting digital experiences",
-                  "Delivering excellence",
-                  "Turning ideas into impact",
-                ].map((point, i) => (
+                {intro.points.slice(3, 6).map((point, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="min-w-2 min-h-2 mt-2 bg-blue-600 rounded-full"></div>
                     <p className="text-gray-300 text-sm">{point}</p>
@@ -149,7 +135,7 @@ export default function AboutPage() {
             }`}
           >
             <img
-              src={getSiteMedia("muftloBlog.jpg")}
+              src={intro.image}
               alt="About R&D Software Solutions"
               className="rounded-xl w-full object-cover"
             />

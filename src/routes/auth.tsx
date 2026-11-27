@@ -7,7 +7,7 @@ import { lovable } from "@/integrations/lovable";
 import rdLogo from "@/assets/rd-logo-transparent.png.asset.json";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({ redirect: typeof search.redirect === "string" ? search.redirect : undefined }),
+  validateSearch: (search: Record<string, unknown>) => ({ redirect: typeof search["redirect"] === "string" ? search["redirect"] : undefined }),
   head: () => ({ meta: [
     { title: "Administrator Sign In | R&D Software Solutions" },
     { name: "description", content: "Secure sign in to the R&D Software Solutions content dashboard." },

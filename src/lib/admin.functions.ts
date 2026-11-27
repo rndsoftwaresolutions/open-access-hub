@@ -1,16 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 async function assertAdmin(client: SupabaseClient<Database>, userId: string) {
   const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error || !data) throw new Error("Administrator access required");
 }
 
-type SectionInput = { id?: string; page: string; section: string; title: string; content: Record<string, unknown>; published: boolean; sort_order: number };
-type BlogInput = { id?: string; slug: string; category: string; title: string; excerpt: string; date: string; cover: string; author: string; read_time: string; body: unknown[]; faq: unknown[]; seo_description: string; published: boolean; sort_order: number };
-type ProductInput = { id?: string; slug: string; name: string; badge: string; tagline: string; summary: string; description: string; cover: string; tags: string[]; stats: unknown[]; features: unknown[]; audience: string[]; presentation: Record<string, unknown>; published: boolean; sort_order: number };
+type SectionInput = { id?: string; page: string; section: string; title: string; content: Json; published: boolean; sort_order: number };
+type BlogInput = { id?: string; slug: string; category: string; title: string; excerpt: string; date: string; cover: string; author: string; read_time: string; body: Json[]; faq: Json[]; seo_description: string; published: boolean; sort_order: number };
+type ProductInput = { id?: string; slug: string; name: string; badge: string; tagline: string; summary: string; description: string; cover: string; tags: string[]; stats: Json[]; features: Json[]; audience: string[]; presentation: Json; published: boolean; sort_order: number };
 type TestimonialInput = { id?: string; quote: string; name: string; title: string; company: string; company_logo: string; avatar: string; published: boolean; sort_order: number };
 
 export const getAdminData = createServerFn({ method: "GET" })
@@ -35,7 +35,8 @@ export const saveSection = createServerFn({ method: "POST" })
   .inputValidator((input: SectionInput) => input)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const payload = { ...data, ...(data.id ? { id: data.id } : {}) };
+    const { id, ...fields } = data;
+    const payload = { ...fields, ...(id ? { id } : {}) };
     const { error } = await context.supabase.from("site_sections").upsert(payload, { onConflict: "page,section" });
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -46,7 +47,8 @@ export const saveBlogPost = createServerFn({ method: "POST" })
   .inputValidator((input: BlogInput) => input)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const payload = { ...data, ...(data.id ? { id: data.id } : {}) };
+    const { id, ...fields } = data;
+    const payload = { ...fields, ...(id ? { id } : {}) };
     const { error } = await context.supabase.from("blog_posts").upsert(payload, { onConflict: "slug" });
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -57,7 +59,8 @@ export const saveProduct = createServerFn({ method: "POST" })
   .inputValidator((input: ProductInput) => input)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const payload = { ...data, ...(data.id ? { id: data.id } : {}) };
+    const { id, ...fields } = data;
+    const payload = { ...fields, ...(id ? { id } : {}) };
     const { error } = await context.supabase.from("products").upsert(payload, { onConflict: "slug" });
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -68,7 +71,8 @@ export const saveTestimonial = createServerFn({ method: "POST" })
   .inputValidator((input: TestimonialInput) => input)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const payload = { ...data, ...(data.id ? { id: data.id } : {}) };
+    const { id, ...fields } = data;
+    const payload = { ...fields, ...(id ? { id } : {}) };
     const { error } = await context.supabase.from("testimonials").upsert(payload);
     if (error) throw new Error(error.message);
     return { ok: true };

@@ -19,9 +19,11 @@ import { ArrowRight } from "lucide-react";
 import { usePathname } from "@/muftlo/next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Navbar.css";
+import { usePageSection } from "@/muftlo/SiteContent";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { content: brand } = usePageSection("global", "brand");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -42,7 +44,7 @@ export default function Navbar() {
               href="/"
               className="inline-flex cursor-pointer -mt-1 items-center gap-2"
             >
-<img src={rdLogo.url} alt="R&D Software Solutions" className="h-10 w-auto" /><span className="text-base md:text-lg font-bold leading-tight text-brand-navy">R&amp;D <span className="text-brand-orange">Software Solutions</span></span>
+<img src={brand.logo || rdLogo.url} alt={brand.brandName} className="h-10 w-auto" /><span className="text-base md:text-lg font-bold leading-tight text-brand-navy">{brand.brandName}</span>
             </Link>
           </NavbarLogo>
 
@@ -64,7 +66,7 @@ export default function Navbar() {
                 pathname === "/contact" ? "ring-2 ring-brand-orange" : ""
               }`}
             >
-              Contact Us
+              {brand.contactLabel}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -77,7 +79,7 @@ export default function Navbar() {
                 href="/"
                 className="inline-flex items-center gap-2"
               >
-  <img src={rdLogo.url} alt="R&D Software Solutions" className="h-10 w-auto" /><span className="text-base md:text-lg font-bold leading-tight text-brand-navy">R&amp;D <span className="text-brand-orange">Software Solutions</span></span>
+  <img src={brand.logo || rdLogo.url} alt={brand.brandName} className="h-10 w-auto" /><span className="text-base md:text-lg font-bold leading-tight text-brand-navy">{brand.brandName}</span>
               </Link>
             </NavbarLogo>
             <MobileNavToggle
@@ -120,7 +122,7 @@ export default function Navbar() {
                       variant="primary"
                       className="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white font-medium py-2 rounded-full flex items-center gap-2 justify-center transition hover:shadow-blue-600/40"
                     >
-                      Contact Us
+                      {brand.contactLabel}
                       <ArrowRight className="w-4 h-4" />
                     </NavbarButton>
                   </Link>

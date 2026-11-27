@@ -1,9 +1,10 @@
 import Link from "@/muftlo/next/link";
 import { motion } from "framer-motion";
-import { posts } from "@/muftlo/Blog/blog-data";
+import { useSiteContent } from "@/muftlo/SiteContent";
 import logo from "@/assets/rd-logo-transparent.png.asset.json";
 
 export default function RecentBlogs() {
+  const { posts } = useSiteContent();
   return (
     <section className="px-6 py-20 md:px-16">
       <div className="mb-12 text-center text-white">

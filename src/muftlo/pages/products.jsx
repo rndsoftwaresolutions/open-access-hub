@@ -3,9 +3,11 @@ import { ArrowRight, Plus } from "lucide-react";
 import Link from "@/muftlo/next/link";
 import ProductCard from "@/muftlo/Products/ProductCard";
 import ProductsHero from "@/muftlo/Products/ProductsHero";
-import { products } from "@/muftlo/Products/products-data";
+import { useSiteContent, usePageSection } from "@/muftlo/SiteContent";
 
 export default function ProductsPage() {
+  const { products } = useSiteContent();
+  const { content } = usePageSection("products", "header");
   return (
     <main className="relative overflow-hidden bg-brand-navy text-white">
       <ProductsHero />
@@ -19,10 +21,10 @@ export default function ProductsPage() {
           className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end"
         >
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-orange">All products</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">Pick the tool your team needs</h2>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-orange">{content.eyebrow}</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{content.title}</h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-white/60">Every product comes with setup help, training for your team and support from the R&amp;D crew.</p>
+          <p className="max-w-sm text-sm leading-relaxed text-white/60">{content.description}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 justify-items-center gap-8 sm:grid-cols-2 lg:grid-cols-3">

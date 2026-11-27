@@ -4,8 +4,10 @@ import Link from "@/muftlo/next/link";
 import { getSiteMedia } from "@/muftlo/site-media";
 import { Star } from "lucide-react";
 import GenreShowcase from "./GenreShowcase";
+import { usePageSection } from "@/muftlo/SiteContent";
 
 export default function MarketingSection() {
+  const { content } = usePageSection("home", "hero");
   return (
     <section className="py-16 px-6 lg:px-12 mt-20 overflow-hidden text-white">
       <div className="max-w-7xl mx-auto">
@@ -13,11 +15,11 @@ export default function MarketingSection() {
           <div className="space-y-4">
             <div>
               <p className="text-5xl sm:text-7xl md:text-9xl font-extrabold text-blue-600 tracking-tight leading-[1.05]">
-                R&D Software Solutions
+                {content.title}
               </p>
 
               <p className="ml-1 -mt-2 text-lg sm:text-xl md:text-2xl text-gray-300 mb-6 font-light tracking-wide overflow-hidden whitespace-nowrap border-r-2 border-blue-500 typing">
-                Marketing Universe For The Lead Outcomes
+                {content.tagline}
               </p>
 
               <p className="text-xl sm:text-2xl ml-[7px] text-white font-medium relative leading-relaxed">
@@ -77,19 +79,17 @@ export default function MarketingSection() {
 
             <div className="ml-[8px] -mt-2">
               <p className="text-base sm:text-lg md:text-xl text-gray-300">
-                Trusted by India's{" "}
-                <span className="text-blue-400 font-semibold">Top Brands</span>{" "}
-                and still Growing.
+                {content.trustedText}
               </p>
 
               <div className="flex items-center">
                 <img
-                  src={getSiteMedia("googleLogo.png")}
+                  src={content.googleLogo}
                   alt="Google"
                   className="h-8 w-auto md:h-20 -ml-2 object-contain"
                 />
                 <img
-                  src={getSiteMedia("metaLogo.png")}
+                  src={content.metaLogo}
                   alt="Meta"
                   className="h-8 w-auto md:h-20 object-contain"
                 />
@@ -118,7 +118,7 @@ export default function MarketingSection() {
                 </div>
 
                 <p className="text-gray-300 text-sm ml-1">
-                  4.9 / 5 Google Rating
+                  {content.ratingText}
                 </p>
               </div>
 
@@ -134,7 +134,7 @@ export default function MarketingSection() {
                 "
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                  <span className="relative z-10">Discuss Your Project</span>
+                  <span className="relative z-10">{content.ctaLabel}</span>
                 </button>
               </Link>
             </div>

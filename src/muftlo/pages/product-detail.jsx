@@ -4,7 +4,7 @@ import Link from "@/muftlo/next/link";
 import { useParams } from "@/muftlo/next/navigation";
 import ProductCard from "@/muftlo/Products/ProductCard";
 import ProductVector from "@/muftlo/Products/ProductVectors";
-import { getProduct, products } from "@/muftlo/Products/products-data";
+import { useSiteContent } from "@/muftlo/SiteContent";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -13,7 +13,8 @@ const fadeUp = {
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const product = getProduct(slug);
+  const { products } = useSiteContent();
+  const product = products.find((item) => item.slug === slug);
 
   if (!product) {
     return (

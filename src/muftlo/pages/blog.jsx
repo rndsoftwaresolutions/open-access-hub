@@ -1,6 +1,6 @@
 import Link from "@/muftlo/next/link";
 import { ArrowRight } from "lucide-react";
-import { posts } from "@/muftlo/Blog/blog-data";
+import { useSiteContent, usePageSection } from "@/muftlo/SiteContent";
 
 function Card({ post, imageFirst, featured }) {
   const img = (
@@ -27,14 +27,16 @@ function Card({ post, imageFirst, featured }) {
 }
 
 export default function BlogsPage() {
+  const { posts } = useSiteContent();
+  const { content } = usePageSection("blog", "header");
   return (
     <main className="min-h-screen bg-paper px-6 pb-24 pt-32 text-ink md:px-10">
       <header className="mx-auto max-w-3xl text-center">
         <p className="mb-3 inline-flex items-center gap-2 text-sm font-medium">
-          <span className="h-3 w-5 rounded-full bg-brand-orange" /> Our Journal
+          <span className="h-3 w-5 rounded-full bg-brand-orange" /> {content.eyebrow}
         </p>
-        <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">Insights to Grow Your Brand</h1>
-        <p className="mt-4 font-serif text-lg text-ink/70">Guides and stories on marketing, web and production from the R&D desk.</p>
+        <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">{content.title}</h1>
+        <p className="mt-4 font-serif text-lg text-ink/70">{content.description}</p>
       </header>
       <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
         {posts.map((p, i) => (

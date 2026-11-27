@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,6 +17,9 @@ import Navbar from "@/muftlo/Navbar";
 import Footer from "@/muftlo/Footer";
 import CallNow from "@/muftlo/Home/WhatsApp";
 import ModalForm from "@/muftlo/Home/InerestForm";
+import { SiteContentProvider } from "@/muftlo/SiteContent";
+import { Toaster } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -138,15 +142,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const isAdminArea = pathname.startsWith("/admin") || pathname === "/auth" || pathname === "/reset-password";
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => subscription.unsubscribe();
+  }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Navbar />
-      <CallNow />
-      <ModalForm />
-      <Outlet />
-      <Footer />
+      <SiteContentProvider>
+        {isAdminArea ? <Outlet /> : <><Navbar /><CallNow /><ModalForm /><Outlet /><Footer /></>}
+        <Toaster richColors position="bottom-right" />
+      </SiteContentProvider>
     </QueryClientProvider>
   );
 }

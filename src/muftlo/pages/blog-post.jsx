@@ -2,7 +2,7 @@ import { useState } from "react";
 import Link from "@/muftlo/next/link";
 import { useParams } from "@/muftlo/next/navigation";
 import { ChevronDown, Quote } from "lucide-react";
-import { getPost, posts } from "@/muftlo/Blog/blog-data";
+import { useSiteContent } from "@/muftlo/SiteContent";
 
 function Block({ b, first }) {
   switch (b.type) {
@@ -38,7 +38,8 @@ function Block({ b, first }) {
 export default function BlogDetailPage() {
   const { slug } = useParams();
   const [open, setOpen] = useState(0);
-  const post = getPost(slug);
+  const { posts } = useSiteContent();
+  const post = posts.find((item) => item.slug === slug);
   if (!post) return (
     <main className="flex min-h-screen items-center justify-center bg-paper text-ink">
       <p className="font-display text-2xl">Story not found. <Link href="/blog" className="underline">Back to the journal</Link></p>
