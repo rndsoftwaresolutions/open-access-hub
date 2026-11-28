@@ -12,6 +12,7 @@
 - [x] Match the home services expanding cards to the first video.
 - [x] Match the home projects scroll-stacking animation to the second video and verify both sections.
 - [ ] Replace both pre-footer card rows with the reference's rising overlapping photo cards and verify motion.
-- [ ] Add secure admin authentication and administrator-only access.
-- [ ] Build the admin dashboard for site content, blog posts, products, testimonials and image uploads.
-- [ ] Connect the public frontend to saved admin content and verify the editing flow.
+- [x] Add secure admin authentication and administrator-only access.
+- [x] Build the admin dashboard for site content, blog posts, products, testimonials and image uploads.
+- [x] Connect the public frontend to saved admin content and verify the editing flow.
+- [ ] Assign the first real administrator — blocked until the user provides their admin email and creates the account under More → Users → Add user.

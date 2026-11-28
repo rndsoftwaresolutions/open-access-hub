@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/muftlo/pages/product-detail";
 import { getProduct } from "@/muftlo/Products/products-data";
+import { getPublicContentSeo } from "@/lib/content.functions";
 
 export const Route = createFileRoute("/products/$slug")({
-  head: ({ params }) => {
+  loader: ({ params }) => getPublicContentSeo({ data: { kind: "product", slug: params.slug } }),
+  head: ({ params, loaderData }) => {
     const product = getProduct(params.slug);
-    const title = product ? `${product.name} | R&D Software Solutions` : "Product | R&D Software Solutions";
-    const description = product ? `${product.tagline} ${product.summary}` : "Software products by R&D Software Solutions.";
+    const title = loaderData ? `${loaderData.title} | R&D Software Solutions` : product ? `${product.name} | R&D Software Solutions` : "Product | R&D Software Solutions";
+    const description = loaderData?.description ?? (product ? `${product.tagline} ${product.summary}` : "Software products by R&D Software Solutions.");
+    const image = typeof loaderData?.cover === "string" && loaderData.cover.startsWith("https://") ? loaderData.cover : undefined;
     return {
       meta: [
         { property: "og:type", content: "product" },
@@ -15,7 +18,8 @@ export const Route = createFileRoute("/products/$slug")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        ...(product ? [] : [{ name: "robots", content: "noindex" }]),
+        ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
+        ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };
   },

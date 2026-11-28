@@ -15,7 +15,7 @@ export function TextArea({ label, value, onChange, rows = 4, ...props }) {
 }
 
 export function Toggle({ checked, onChange, label }) {
-  return <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex items-center gap-3 rounded-xl border border-brand-navy/10 bg-card px-4 py-3 text-sm font-medium"><span className={`relative h-6 w-11 rounded-full transition ${checked ? "bg-brand-orange" : "bg-brand-navy/15"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-card transition-all ${checked ? "left-6" : "left-1"}`} /></span>{label}</button>;
+  return <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex items-center gap-3 rounded-xl border border-brand-navy/10 bg-card px-4 py-3 text-sm font-medium text-brand-navy"><span className={`relative h-6 w-11 rounded-full transition ${checked ? "bg-brand-orange" : "bg-brand-navy/15"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-card transition-all ${checked ? "left-6" : "left-1"}`} /></span>{label}</button>;
 }
 
 export function ImageField({ label, value, onChange }) {

@@ -10,6 +10,11 @@ declare module "@/components/admin/AdminSections" {
   export const AdminOverview: () => import("react").ReactNode;
   export const AdminSectionPage: () => import("react").ReactNode;
 }
+declare module "@/muftlo/SiteContent" {
+  export const SiteContentProvider: (props: { children?: import("react").ReactNode }) => import("react").ReactNode;
+  export function useSiteContent(): any;
+  export function usePageSection(page: string, section: string): any;
+}
 declare module "@/muftlo/Products/products-data" {
   export interface Product {
     slug: string;

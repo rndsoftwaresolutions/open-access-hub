@@ -42,7 +42,7 @@ function AdminShell() {
 
   return <div className="min-h-screen bg-brand-cream text-brand-navy lg:grid lg:grid-cols-[260px_1fr]">
     {open && <button aria-label="Close navigation" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-brand-navy/50 lg:hidden" />}
-    <aside className={`fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col bg-brand-navy p-6 text-brand-cream transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-auto lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+    <aside className={`fixed inset-y-0 left-0 z-50 w-[280px] flex-col bg-brand-navy p-6 text-brand-cream transition-transform lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-auto lg:translate-x-0 ${open ? "flex translate-x-0" : "hidden -translate-x-full"}`}>
       <div className="flex items-center justify-between">
         <Link to="/admin" className="flex items-center gap-3"><img src={rdLogo.url} alt="" className="h-9 w-9 object-contain" /><div><p className="font-display text-lg font-semibold">R&D Studio</p><p className="text-[10px] uppercase tracking-[0.2em] text-brand-orange">Content admin</p></div></Link>
         <button onClick={() => setOpen(false)} className="lg:hidden" aria-label="Close menu"><X /></button>

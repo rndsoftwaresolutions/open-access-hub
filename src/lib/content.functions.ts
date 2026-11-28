@@ -20,6 +20,31 @@ async function resolveMedia(client: ReturnType<typeof createClient<Database>>, v
   return value as Json;
 }
 
+export const getPublicContentSeo = createServerFn({ method: "GET" })
+  .inputValidator((input: { kind: "blog" | "product"; slug: string }) => input)
+  .handler(async ({ data }) => {
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+    const client = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+      auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      } },
+    });
+    const table = data.kind === "blog" ? "blog_posts" : "products";
+    const result = await client.from(table).select("*").eq("slug", data.slug).eq("published", true).maybeSingle();
+    if (result.error) throw new Error(result.error.message);
+    const row = result.data as { title?: string; name?: string; excerpt?: string; seo_description?: string; summary?: string; description?: string; cover?: string } | null;
+    if (!row) return null;
+    return {
+      title: row.title ?? row.name ?? "R&D Software Solutions",
+      description: row.seo_description || row.excerpt || row.summary || row.description || "R&D Software Solutions",
+      cover: await resolveMedia(client, row.cover ?? ""),
+    };
+  });
+
 export const getPublicSiteContent = createServerFn({ method: "GET" }).handler(async () => {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   const client = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
