@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -18,7 +18,7 @@ function ResetPassword() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => { setReady(window.location.hash.includes("type=recovery")); }, []);
-  async function submit(event: React.FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setMessage("");
     const { error } = await supabase.auth.updateUser({ password });
     if (error) { setMessage(error.message); setBusy(false); return; }

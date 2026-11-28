@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 
-async function assertAdmin(client: SupabaseClient<Database>, userId: string) {
+export async function assertAdmin(client: SupabaseClient<Database>, userId: string) {
   const { data, error } = await client.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error || !data) throw new Error("Administrator access required");
 }

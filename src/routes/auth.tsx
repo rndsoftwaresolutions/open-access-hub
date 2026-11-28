@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, KeyRound, Mail, ShieldCheck } from "lucide-react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
@@ -33,10 +33,16 @@ function AuthPage() {
   const destination = search.redirect?.startsWith("/") && !search.redirect.startsWith("//") ? search.redirect : "/admin";
 
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => { if (data.session) void navigate({ to: destination, replace: true }); });
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) return;
+      const stored = sessionStorage.getItem("admin-return-to");
+      const target = stored?.startsWith("/") && !stored.startsWith("//") ? stored : destination;
+      sessionStorage.removeItem("admin-return-to");
+      void navigate({ to: target, replace: true });
+    });
   }, [destination, navigate]);
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setMessage("");
     if (forgot) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });

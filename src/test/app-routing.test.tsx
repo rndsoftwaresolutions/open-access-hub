@@ -26,6 +26,11 @@ describe("App routing", () => {
     ["/product detail", "/products/rd-suite"],
     ["/blog", "/blog/"],
     ["/blog article", "/blog/muftlo-digital-growth"],
+    ["administrator sign in", "/auth"],
+    ["password reset", "/reset-password"],
+    ["administrator overview", "/admin"],
+    ["administrator blog editor", "/admin/blog"],
+    ["administrator media library", "/admin/media"],
   ])("matches the migrated %s page", (_label, path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const matches = router.matchRoutes(path);

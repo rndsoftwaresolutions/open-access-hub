@@ -82,12 +82,29 @@ export const defaultSections = [
     },
   },
   {
+    page: "services",
+    section: "showcase",
+    title: "Services opening slider",
+    content: {
+      items: [
+        { title: "Web Development", location: "Digital experiences", description: "Distinctive, high-performing websites designed around your business and built to turn visitors into customers.", image: getSiteMedia("Dots.jpg") },
+        { title: "AI Automation", location: "Smarter workflows", description: "Practical AI tools and automations that simplify everyday work, connect your systems, and give your team more time.", image: getSiteMedia("interactive-card.jpg") },
+        { title: "App Development", location: "Mobile experiences", description: "Useful, intuitive mobile applications shaped around the people who use them and the goals your business needs to reach.", image: getSiteMedia("Sondaryam.jpg") },
+        { title: "Digital Marketing", location: "Growth & visibility", description: "Research-led campaigns that bring your brand to the right audience, grow qualified traffic, and make results measurable.", image: getSiteMedia("Best Digital Marketing.jpg") },
+        { title: "Photo & Video", location: "Content & creative", description: "Memorable photography and video that tell your story clearly and give every campaign something worth looking at.", image: getSiteMedia("The Wood A.jpg") },
+        { title: "Branding & Design", location: "Identity & direction", description: "A consistent visual identity and thoughtful creative direction that help your brand feel recognizable everywhere.", image: getSiteMedia("Pastelli.jpg") },
+      ],
+    },
+  },
+  {
     page: "careers",
     section: "header",
     title: "Careers page introduction",
     content: {
-      title: "Build what brands remember.",
-      description: "Join a team that pairs bold ideas with careful craft and measurable outcomes.",
+      titleLineOne: "Build Something",
+      titleAccent: "Extraordinary",
+      description: "Join our talented team and help shape the future of digital innovation.",
+      roles: ["Frontend Developer", "Backend Developer", "Fullstack Developer", "UI/UX Designer", "Marketing Executive", "Content Writer"],
     },
   },
   {
@@ -95,8 +112,8 @@ export const defaultSections = [
     section: "header",
     title: "Contact page introduction",
     content: {
-      title: "Let's make something remarkable.",
-      description: "Tell us where your brand is going. We’ll help you find the clearest way forward.",
+      title: "Connect with us",
+      description: "Our incredible team brings a world of creativity into your business. Contact us to learn more about the best digital marketing strategies tailored for your brand.",
     },
   },
 ];

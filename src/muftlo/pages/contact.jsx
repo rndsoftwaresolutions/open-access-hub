@@ -1,8 +1,11 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePageSection } from "@/muftlo/SiteContent";
 
 export default function ContactPage() {
+  const { content } = usePageSection("contact", "header");
+  const { content: contact } = usePageSection("global", "contact");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -91,25 +94,23 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="space-y-6">
           <h2 className="text-3xl font-extrabold text-white mb-2">
-            Connect with <span className="text-blue-500">us</span>
+            {content.title}
           </h2>
 
           <p className="text-gray-400 leading-relaxed">
-            Our incredible team brings a world of creativity into your business.
-            Contact us to learn more about the best digital marketing strategies
-            tailored for your brand.
+            {content.description}
           </p>
 
           <div>
             <h3 className="text-lg font-bold text-blue-400 mb-1">
               Phone Number
             </h3>
-            <p className="text-gray-300">IND +91 7877731096</p>
+            <p className="text-gray-300">{contact.phone}</p>
           </div>
 
           <div>
             <h3 className="text-lg font-bold text-blue-400 mb-1">E-mail</h3>
-            <p className="text-gray-300">info@muftlo.com</p>
+            <p className="text-gray-300">{contact.email}</p>
           </div>
 
           <div>
@@ -117,8 +118,7 @@ export default function ContactPage() {
               Office Address
             </h3>
             <p className="text-gray-300">
-              E45A, Garden Street, near Fort Restaurant, Lal Bahadur Nagar,
-              Chandrakala Colony, Durgapura, Jaipur, Rajasthan 302018
+              {contact.address}
             </p>
           </div>
         </div>

@@ -4,8 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "@/muftlo/next/link";
 import { Button } from "@/muftlo/ui/button";
 import { getSiteMedia } from "@/muftlo/site-media";
+import { usePageSection } from "@/muftlo/SiteContent";
 
-const services = [
+const defaultServices = [
   {
     title: "Web Development",
     location: "Digital experiences",
@@ -45,6 +46,8 @@ const services = [
 ];
 
 export default function ServicesShowcase() {
+  const { content } = usePageSection("services", "showcase");
+  const services = content.items?.length ? content.items : defaultServices;
   const [activeIndex, setActiveIndex] = useState(0);
   const activeService = services[activeIndex];
   const orderedServices = services.map((_, offset) => services[(activeIndex + offset) % services.length]);

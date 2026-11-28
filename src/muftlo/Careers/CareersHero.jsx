@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowDown, Rocket, TrendingUp, Users } from "lucide-react";
+import { usePageSection } from "@/muftlo/SiteContent";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -29,12 +30,12 @@ const perks = [
 ];
 
 /* Small card that cycles through the open roles */
-function NowHiring() {
+function NowHiring({ roles }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % roles.length), 2400);
     return () => clearInterval(t);
-  }, []);
+  }, [roles.length]);
 
   return (
     <div className={`w-60 rounded-2xl px-4 py-3 ${glass}`}>
@@ -184,6 +185,7 @@ function Workspace() {
 }
 
 export default function CareersHero() {
+  const { content } = usePageSection("careers", "header");
   return (
     <section className="relative isolate overflow-hidden bg-brand-navy text-brand-cream">
       {/* background decoration */}
@@ -215,10 +217,10 @@ export default function CareersHero() {
             {...fadeUp(0.1)}
             className="mt-6 text-[clamp(2.4rem,5.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.04em]"
           >
-            <span className="whitespace-nowrap">Build Something</span>
+            <span className="whitespace-nowrap">{content.titleLineOne}</span>
             <br />
             <span className="relative inline-block text-brand-orange">
-              Extraordinary
+              {content.titleAccent}
               <motion.svg
                 viewBox="0 0 300 16"
                 preserveAspectRatio="none"
@@ -242,7 +244,7 @@ export default function CareersHero() {
             {...fadeUp(0.25)}
             className="mx-auto mt-7 max-w-md text-base leading-relaxed text-brand-cream/65 md:text-lg lg:mx-0"
           >
-            Join our talented team and help shape the future of digital innovation.
+            {content.description}
           </motion.p>
 
           <motion.div
@@ -280,7 +282,7 @@ export default function CareersHero() {
             className="absolute -left-2 bottom-[12%] hidden sm:block lg:-left-8"
           >
             <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
-              <NowHiring />
+              <NowHiring roles={content.roles ?? roles} />
             </motion.div>
           </motion.div>
         </motion.div>
