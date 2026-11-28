@@ -38,10 +38,13 @@ export const getPublicContentSeo = createServerFn({ method: "GET" })
     if (result.error) throw new Error(result.error.message);
     const row = result.data as { title?: string; name?: string; excerpt?: string; seo_description?: string; summary?: string; description?: string; cover?: string } | null;
     if (!row) return null;
+    // Published media is public content, but the private bucket is only readable
+    // through short-lived URLs signed on the server after the public row is loaded.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     return {
       title: row.title ?? row.name ?? "R&D Software Solutions",
       description: row.seo_description || row.excerpt || row.summary || row.description || "R&D Software Solutions",
-      cover: await resolveMedia(client, row.cover ?? ""),
+      cover: await resolveMedia(supabaseAdmin, row.cover ?? ""),
     };
   });
 
@@ -70,11 +73,13 @@ export const getPublicSiteContent = createServerFn({ method: "GET" }).handler(as
     if (result.error) throw new Error(result.error.message);
   }
 
+  // Sign only media referenced by published rows; direct storage reads remain admin-only.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return {
-    posts: await resolveMedia(client, posts.data ?? []),
-    products: await resolveMedia(client, products.data ?? []),
-    testimonials: await resolveMedia(client, testimonials.data ?? []),
-    sections: await resolveMedia(client, sections.data ?? []),
+    posts: await resolveMedia(supabaseAdmin, posts.data ?? []),
+    products: await resolveMedia(supabaseAdmin, products.data ?? []),
+    testimonials: await resolveMedia(supabaseAdmin, testimonials.data ?? []),
+    sections: await resolveMedia(supabaseAdmin, sections.data ?? []),
     initialized: (sections.data ?? []).some((row) => row.page === "system" && row.section === "content-v1"),
   };
 });

@@ -8,6 +8,13 @@
       "when": 1795675904134,
       "tag": "0000_create_secure_content_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795847828318,
+      "tag": "0001_restrict_site_media_downloads_to_admins",
+      "breakpoints": true
     }
   ]
 }
