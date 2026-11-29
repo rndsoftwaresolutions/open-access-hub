@@ -15,4 +15,4 @@
 - [x] Add secure admin authentication and administrator-only access.
 - [x] Build the admin dashboard for site content, blog posts, products, testimonials and image uploads.
 - [x] Connect the public frontend to saved admin content and verify the editing flow.
-- [ ] Assign the first real administrator — blocked until the user provides their admin email and creates the account under More → Users → Add user.
+- [x] Assign the first real administrator and verify email/password sign-in from the website opens the admin Overview.
