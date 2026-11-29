@@ -34,7 +34,10 @@ export function AdminDataProvider({ children }) {
     posts: initialized ? raw.posts : fallbackPosts.map(fallbackPost),
     products: initialized ? raw.products : fallbackProducts.map(fallbackProduct),
     testimonials: initialized ? raw.testimonials : fallbackTestimonials.map((item, index) => ({ ...item, company_logo: item.companyLogo, published: true, sort_order: index })),
-    sections: initialized ? raw.sections.filter((section) => section.page !== "system") : defaultSections.map((section, index) => ({ ...section, published: true, sort_order: index })),
+    sections: defaultSections.map((section, index) => {
+      const saved = raw.sections.find((row) => row.page === section.page && row.section === section.section);
+      return saved ? { ...saved, content: { ...section.content, ...saved.content } } : { ...section, published: true, sort_order: index };
+    }).concat(raw.sections.filter((row) => row.page !== "system" && !defaultSections.some((section) => section.page === row.page && section.section === row.section))),
     refresh,
   };
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;

@@ -1,6 +1,11 @@
 import { getSiteMedia } from "@/muftlo/site-media";
 
+import { homeSections } from "@/muftlo/Home/home-section-data";
+import { careerSections, careerHeader } from "@/muftlo/Careers/career-data";
+
 export const defaultSections = [
+  ...homeSections,
+  ...careerSections,
   {
     page: "global",
     section: "brand",
@@ -101,6 +106,7 @@ export const defaultSections = [
     section: "header",
     title: "Careers page introduction",
     content: {
+      ...careerHeader,
       titleLineOne: "Build Something",
       titleAccent: "Extraordinary",
       description: "Join our talented team and help shape the future of digital innovation.",

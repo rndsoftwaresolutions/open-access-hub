@@ -16,3 +16,7 @@
 - [x] Build the admin dashboard for site content, blog posts, products, testimonials and image uploads.
 - [x] Connect the public frontend to saved admin content and verify the editing flow.
 - [x] Assign the first real administrator and verify email/password sign-in from the website opens the admin Overview.
+
+- [ ] Make home Trusted by Top Brands and Our Projects fully editable in admin.
+- [ ] Redesign the complete Careers page with the existing brand theme.
+- [ ] Verify saved home edits and Careers at desktop and phone sizes.

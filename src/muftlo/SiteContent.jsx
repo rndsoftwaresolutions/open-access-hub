@@ -47,5 +47,6 @@ export function usePageSection(page, section) {
   const { sections } = useSiteContent();
   const fallback = defaultSections.find((item) => item.page === page && item.section === section);
   const saved = sections.find((item) => item.page === page && item.section === section);
-  return saved ?? fallback ?? { content: {} };
+  if (saved) return { ...saved, content: { ...fallback?.content, ...saved.content } };
+  return fallback ?? { content: {} };
 }
