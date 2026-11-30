@@ -3,11 +3,12 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePageSection } from "@/muftlo/SiteContent";
+import { visibleCollectionItems } from "@/muftlo/section-collections";
 
 export default function ProjectsShowcase() {
   const section = usePageSection("home", "projects");
   const { content } = section;
-  const featuredProjects = (content.items ?? []).filter((item) => item.visible !== false);
+  const featuredProjects = visibleCollectionItems(content.items);
   if (section.published === false || !featuredProjects.length) return null;
   return (
     <section aria-labelledby="projects-heading" className="bg-brand-navy px-5 py-16 text-brand-cream md:px-8 md:py-24">

@@ -37,3 +37,4 @@ use the editor.
 - The home pre-footer gallery is one clipped, overlapping photo stage with staggered rise-and-drop motion and a reduced-motion fallback, replacing the separate video strip.
 - Blog posts live as data in `src/muftlo/Blog/blog-data.js` with typed body blocks (p/h2/h3/quote/highlight/image/list); listing and article pages render from it.
 - Admin CMS writes must go through the role-checked server functions in `src/lib/admin.functions.ts`; public content flows through `SiteContentProvider`, and private `site-media/` references are resolved to signed image URLs.
+- Home brands and projects plus Careers sections are page-section collections with code defaults merged under saved content, so the admin can edit, reorder, hide and add items without new tables.

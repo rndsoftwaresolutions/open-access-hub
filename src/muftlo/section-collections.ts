@@ -1,4 +1,4 @@
-export function moveCollectionItem(items, index, direction) {
+export function moveCollectionItem<T>(items: T[], index: number, direction: number): T[] {
   const target = index + direction;
   if (index < 0 || index >= items.length || target < 0 || target >= items.length) return items;
   const next = [...items];
@@ -7,10 +7,10 @@ export function moveCollectionItem(items, index, direction) {
   return next;
 }
 
-export function replaceCollectionItem(items, index, item) {
+export function replaceCollectionItem<T>(items: T[], index: number, item: T): T[] {
   return items.map((old, i) => i === index ? item : old);
 }
 
-export function visibleCollectionItems(items = []) {
+export function visibleCollectionItems<T extends { visible?: boolean }>(items: T[] = []): T[] {
   return items.filter((item) => item.visible !== false);
 }

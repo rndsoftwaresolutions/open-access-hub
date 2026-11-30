@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePageSection } from "@/muftlo/SiteContent";
+import { visibleCollectionItems } from "@/muftlo/section-collections";
 import "./Slider.css";
 
 export default function BrandStories() {
   const section = usePageSection("home", "brands");
   const { content } = section;
-  const stories = (content.items ?? []).filter((item) => item.visible !== false);
+  const stories = visibleCollectionItems(content.items);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStart = useRef(null);

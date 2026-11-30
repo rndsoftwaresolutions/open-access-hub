@@ -242,3 +242,5 @@ select option {
   --color-paper: #f6f1e7;
   --color-ink: #1a1a1a;
 }
+.careers-opening { min-height: min(760px, 100svh); }
+.careers-image-shade { background: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-navy) 94%, transparent), color-mix(in oklab, var(--color-brand-navy) 55%, transparent) 65%, color-mix(in oklab, var(--color-brand-navy) 30%, transparent)); }
