@@ -2,7 +2,7 @@ export function moveCollectionItem<T>(items: T[], index: number, direction: numb
   const target = index + direction;
   if (index < 0 || index >= items.length || target < 0 || target >= items.length) return items;
   const next = [...items];
-  const item = next.splice(index, 1)[0];
+  const [item] = next.splice(index, 1) as [T];
   next.splice(target, 0, item);
   return next;
 }
