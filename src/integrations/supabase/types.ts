@@ -86,6 +86,93 @@ export type Database = {
         }
         Relationships: []
       }
+      inquiries: {
+        Row: {
+          created_at: string
+          details: Json
+          email: string
+          full_name: string
+          id: string
+          kind: string
+          message: string
+          phone: string
+          status: string
+          subject: string
+        }
+        Insert: {
+          created_at?: string
+          details?: Json
+          email?: string
+          full_name: string
+          id?: string
+          kind: string
+          message?: string
+          phone?: string
+          status?: string
+          subject?: string
+        }
+        Update: {
+          created_at?: string
+          details?: Json
+          email?: string
+          full_name?: string
+          id?: string
+          kind?: string
+          message?: string
+          phone?: string
+          status?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      job_posts: {
+        Row: {
+          created_at: string
+          department: string
+          employment_type: string
+          experience: string
+          id: string
+          location: string
+          published: boolean
+          requirements: Json
+          responsibilities: Json
+          sort_order: number
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          department?: string
+          employment_type?: string
+          experience?: string
+          id?: string
+          location?: string
+          published?: boolean
+          requirements?: Json
+          responsibilities?: Json
+          sort_order?: number
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          department?: string
+          employment_type?: string
+          experience?: string
+          id?: string
+          location?: string
+          published?: boolean
+          requirements?: Json
+          responsibilities?: Json
+          sort_order?: number
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           audience: Json
