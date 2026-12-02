@@ -10,6 +10,7 @@
   --color-brand-navy: #0b1733;
   --color-brand-orange: #f7931e;
   --color-brand-cream: #faf7f2;
+  --color-whatsapp: #25d366;
   /* Product card tints (navy, deep teal, burnt orange) */
   --color-product-suite: #13264f;
   --color-product-hub: #0f3540;
@@ -244,3 +245,10 @@ select option {
 }
 .careers-opening { min-height: min(760px, 100svh); }
 .careers-image-shade { background: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-navy) 94%, transparent), color-mix(in oklab, var(--color-brand-navy) 55%, transparent) 65%, color-mix(in oklab, var(--color-brand-navy) 30%, transparent)); }
+
+@keyframes vector-spin { to { transform: rotate(360deg); } }
+.vector-spin, .vector-spin-slow { transform-box: view-box; transform-origin: 50% 50%; animation: vector-spin 40s linear infinite; }
+.vector-spin-slow { animation-duration: 90s; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 32s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .vector-spin, .vector-spin-slow, .ticker-track { animation: none; } }

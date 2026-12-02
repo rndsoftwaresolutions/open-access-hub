@@ -2,6 +2,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePageSection } from "@/muftlo/SiteContent";
+import { useServerFn } from "@tanstack/react-start";
+import { submitInquiry } from "@/lib/responses.functions";
+import { allServices } from "@/muftlo/services-list";
 
 export default function ContactPage() {
   const { content } = usePageSection("contact", "header");
@@ -18,6 +21,8 @@ export default function ContactPage() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const send = useServerFn(submitInquiry);
 
   useEffect(() => {
     if (submitted) {
@@ -35,28 +40,13 @@ export default function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const googleFormURL =
-      "https://docs.google.com/forms/d/e/1FAIpQLSfeFXeuhRERgQ0EN063-MbJR3YHV3JRaaJygsg2_l1gQ0bIJg/formResponse";
-
-    const formPayload = new FormData();
-
-    formPayload.append("entry.2005620554", formData.fullName);
-    formPayload.append("entry.1045781291", formData.email);
-    formPayload.append("entry.1065046570", formData.phone);
-    formPayload.append("entry.1166974658", formData.company);
-    formPayload.append("entry.839337160", formData.lookingFor);
-    formPayload.append("entry.1730421540", formData.message);
-    formPayload.append("entry.41709883", formData.social);
-    formPayload.append("entry.1943891604", formData.findUs);
-
-    await fetch(googleFormURL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formPayload,
-    });
-
-    setSubmitted(true);
+    setSendError("");
+    try {
+      const result = await send({ data: { kind: "contact", full_name: formData.fullName, email: formData.email, phone: formData.phone, subject: formData.lookingFor, message: formData.message, details: { company: formData.company, social: formData.social, foundUsVia: formData.findUs } } });
+      if (!result.ok) { setSendError(result.error); return; }
+      setSubmitted(true);
+      setFormData({ fullName: "", email: "", phone: "", company: "", lookingFor: "", message: "", social: "", findUs: "" });
+    } catch { setSendError("Please check your details and try again."); }
   };
 
   return (
@@ -120,6 +110,7 @@ export default function ContactPage() {
             <p className="text-gray-300">
               {contact.address}
             </p>
+            {contact.addressTwo && <p className="mt-2 text-gray-300">{contact.addressTwo}</p>}
           </div>
         </div>
 
@@ -190,20 +181,7 @@ export default function ContactPage() {
                 required
               >
                 <option value="">Select</option>
-                <option value="Social Media Marketing">
-                  Social Media Marketing
-                </option>
-                <option value="Website Development">Website Development</option>
-                <option value="Branding & Strategies">
-                  Branding & Strategies
-                </option>
-                <option value="SEO">SEO</option>
-                <option value="Google Ads / Meta Ads">
-                  Google Ads / Meta Ads
-                </option>
-                <option value="Content Strategy">Content Strategy</option>
-                <option value="Video Production">Video Production</option>
-                <option value="360 Marketing">360 Marketing</option>
+                {allServices.map((service) => <option key={service} value={service}>{service}</option>)}
               </select>
             </div>
             <div>
@@ -247,6 +225,7 @@ export default function ContactPage() {
                 <option value="Returning Client">Returning Client</option>
               </select>
             </div>
+            {sendError && <p role="alert" className="text-sm text-brand-orange">{sendError}</p>}
             <button
               type="submit"
               className="w-full bg-blue-600 hover:bg-blue-700 text-white text-lg font-semibold py-3 rounded-xl shadow-lg hover:scale-[1.02] transition-transform"

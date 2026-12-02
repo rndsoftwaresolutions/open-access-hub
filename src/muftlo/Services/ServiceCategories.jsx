@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Bot, Camera, CheckCircle2, Code2, Megaphone, Smartphone } from "lucide-react";
+import { ArrowUpRight, Camera, CheckCircle2, Code2, Megaphone } from "lucide-react";
 import Link from "@/muftlo/next/link";
 import { getSiteMedia } from "@/muftlo/site-media";
 import aiChatbots from "@/assets/services/ai-chatbots.jpg.asset.json";
@@ -8,197 +8,55 @@ import aiWorkflow from "@/assets/services/ai-workflow.jpg.asset.json";
 import aiCrm from "@/assets/services/ai-crm.jpg.asset.json";
 import aiInsights from "@/assets/services/ai-insights.jpg.asset.json";
 import appNative from "@/assets/services/app-native.jpg.asset.json";
-import appCross from "@/assets/services/app-cross.jpg.asset.json";
 import appUiux from "@/assets/services/app-uiux.jpg.asset.json";
-import appSupport from "@/assets/services/app-support.jpg.asset.json";
 
 export const serviceCategories = [
   {
-    id: "digital-marketing",
-    title: "Digital Marketing",
-    eyebrow: "Growth & visibility",
-    icon: Megaphone,
-    intro: "We craft customized digital marketing strategies that build your brand's online presence and drive targeted engagement.",
-    cover: getSiteMedia("Best Digital Marketing.jpg"),
-    items: [
-      {
-        title: "SEO (Search Engine Optimization)",
-        description: "SEO enhances your website's visibility on search engines, bringing in organic traffic and helping potential customers find you easily.",
-        advantages: "Improves search rankings, increases organic reach, and enhances brand credibility by making your site more authoritative and trustworthy.",
-        image: getSiteMedia("Search_Engine_Optimization.webp"),
-      },
-      {
-        title: "SEM (Search Engine Marketing)",
-        description: "SEM combines paid search ads with keyword targeting to place your brand at the top of search results.",
-        advantages: "Provides instant visibility on search engines, drives qualified traffic, and generates quick results to complement long-term SEO efforts.",
-        image: getSiteMedia("Cover.Search-engine-marketing.jpg"),
-      },
-      {
-        title: "SMM (Social Media Marketing)",
-        description: "SMM builds brand presence across social media platforms, fostering engagement and creating a loyal audience.",
-        advantages: "Enhances brand recognition, facilitates direct interaction with your audience, and supports targeted ad campaigns for specific demographics.",
-        image: getSiteMedia("blog240624044117.jpg"),
-      },
-      {
-        title: "Google Ads",
-        description: "Our team manages Google Ads campaigns to attract high-intent traffic using strategic targeting and budget optimization.",
-        advantages: "Delivers measurable ROI, provides precise targeting options, and boosts visibility among ready-to-buy audiences.",
-        image: getSiteMedia("google-ads-courses.png"),
-      },
-      {
-        title: "Branding",
-        description: "Branding services encompass logo design, brand strategy, and content creation to establish a cohesive identity.",
-        advantages: "Builds a strong brand identity, fosters customer trust, and differentiates your business from competitors.",
-        image: getSiteMedia("Pastelli.jpg"),
-      },
-      {
-        title: "Pay-Per-Click Marketing",
-        description: "PPC ads target specific keywords, placing your business in front of a relevant audience and driving immediate traffic.",
-        advantages: "Offers flexible budgeting, measurable results, and drives immediate traffic that can lead to high conversions.",
-        image: getSiteMedia("marketing-promotional-campaign.jpg"),
-      },
-    ],
-  },
-  {
-    id: "photo-video",
-    title: "Photo & Video Production",
-    eyebrow: "Content & creative",
-    icon: Camera,
-    intro: "R&D Software Solutions's media production team creates captivating visuals that resonate with audiences and bring brands to life.",
-    cover: getSiteMedia("video-production-crew.jpg"),
-    items: [
-      {
-        title: "Product Photography",
-        description: "High-quality product images that emphasize details, features, and aesthetics, ideal for e-commerce, social media, and ad campaigns.",
-        image: getSiteMedia("photography-g14011171a.jpg"),
-      },
-      {
-        title: "Real Estate Photography",
-        description: "Professional property photos that showcase real estate in its best light, helping properties stand out in a competitive market.",
-        image: getSiteMedia("Reliant.jpg"),
-      },
-      {
-        title: "Corporate Photography",
-        description: "Professional shoots that capture corporate events, team photos, and office environments, building a trustworthy brand image.",
-        image: getSiteMedia("business-corporate-portraits.webp"),
-      },
-      {
-        title: "Video Production",
-        description: "From explainer videos to brand stories, we create compelling video content that engages audiences and drives results.",
-        image: getSiteMedia("video-production-tips.webp"),
-      },
-      {
-        title: "Social Media Content",
-        description: "Custom photo and video content optimized for social media platforms, designed to engage followers and build brand presence.",
-        image: getSiteMedia("The Wood A.jpg"),
-      },
-      {
-        title: "Portfolio Photography",
-        description: "Comprehensive photo sessions for personal or professional portfolios, including headshots, modeling, and creative projects.",
-        image: getSiteMedia("il_fullxfull.6607106719_ha19.jpg"),
-      },
-    ],
-  },
-  {
-    id: "web-development",
-    title: "Web Development",
-    eyebrow: "Digital experiences",
+    id: "development-tech",
+    title: "Development & Tech",
+    eyebrow: "Build & scale",
     icon: Code2,
-    intro: "We develop websites that are visually appealing, highly functional, and tailored to meet your business objectives.",
+    intro: "Websites, apps, SaaS platforms and AI agents engineered for speed, security and growth.",
     cover: getSiteMedia("Dots.jpg"),
     items: [
-      {
-        title: "Full-Stack Development",
-        description: "Development of front-end and back-end systems for a seamless user experience.",
-        advantages: "Delivers a cohesive, efficient website, provides a complete and functional digital experience, and supports future scalability.",
-        image: getSiteMedia("image.png"),
-      },
-      {
-        title: "E-Commerce Development",
-        description: "Custom-built e-commerce sites that offer a user-friendly shopping experience and streamlined checkout processes.",
-        advantages: "Boosts online sales, enhances customer experience, and integrates payment and inventory management solutions.",
-        image: getSiteMedia("E-Commerce-Development-Bloom-IT.jpg"),
-      },
-      {
-        title: "CMS Website Development",
-        description: "Websites powered by CMS platforms like WordPress, making it easy for clients to manage their content.",
-        advantages: "Simplifies content updates, reduces maintenance costs, and empowers clients to manage their website without technical expertise.",
-        image: getSiteMedia("webDev.jpg"),
-      },
-      {
-        title: "SEO Optimization",
-        description: "Built-in SEO strategies to ensure your website is optimized for search engines from day one.",
-        advantages: "Improves search visibility, attracts organic traffic, and strengthens your online presence.",
-        image: getSiteMedia("Search_Engine_Optimization.webp"),
-      },
+      { title: "Website Development", description: "Fast, responsive business websites built to convert visitors into customers.", advantages: "SEO-ready structure, quick load times and easy content updates.", image: getSiteMedia("image.png") },
+      { title: "App Development (iOS & Android)", description: "Native and cross-platform mobile apps with smooth, intuitive experiences.", advantages: "One partner from idea to App Store and Play Store launch.", image: appNative.url },
+      { title: "SaaS Development", description: "Subscription software products with dashboards, billing and secure user accounts.", advantages: "Scalable architecture ready for thousands of users.", image: getSiteMedia("webDev.jpg") },
+      { title: "AI Automations & Custom AI Agents", description: "Custom AI assistants and automated workflows that save hours every week.", advantages: "Lower costs, faster responses and 24/7 availability.", image: aiWorkflow.url },
+      { title: "E-Commerce Solutions (Shopify, WooCommerce)", description: "Online stores on Shopify and WooCommerce with secure payments and smooth checkout.", advantages: "More orders, easy inventory and mobile-first shopping.", image: getSiteMedia("E-Commerce-Development-Bloom-IT.jpg") },
+      { title: "UI/UX Design & Prototyping", description: "Research-led interfaces and clickable prototypes before a line of code is written.", advantages: "Clearer journeys, happier users and fewer costly rebuilds.", image: appUiux.url },
+      { title: "Software & API Integrations", description: "Connect your CRM, payments, ERP and tools so data flows automatically.", advantages: "No double entry and one reliable source of truth.", image: aiCrm.url },
     ],
   },
   {
-    id: "ai-automation",
-    title: "AI Automation",
-    eyebrow: "Smarter workflows",
-    icon: Bot,
-    intro: "Practical AI tools and automations that simplify everyday work, connect your systems, and give your team more time for what matters.",
-    cover: aiWorkflow.url,
+    id: "digital-marketing",
+    title: "Digital Marketing & Growth",
+    eyebrow: "Reach & revenue",
+    icon: Megaphone,
+    intro: "Data-driven campaigns that put your brand in front of the right people and turn attention into revenue.",
+    cover: getSiteMedia("Best Digital Marketing.jpg"),
     items: [
-      {
-        title: "AI Chatbots & Assistants",
-        description: "Smart assistants for your website and WhatsApp that answer questions, qualify leads, and support customers around the clock.",
-        advantages: "Faster replies, fewer missed enquiries, and lower support costs without losing a personal touch.",
-        image: aiChatbots.url,
-      },
-      {
-        title: "Workflow Automation",
-        description: "We connect the tools you already use so repetitive tasks like data entry, follow-ups, and reports run on their own.",
-        advantages: "Saves hours every week, reduces manual errors, and keeps every team working from the same information.",
-        image: aiWorkflow.url,
-      },
-      {
-        title: "CRM & Lead Automation",
-        description: "Automatic lead capture, scoring, and follow-up journeys so every enquiry reaches the right person at the right time.",
-        advantages: "Higher conversion rates, a clearer sales pipeline, and no lead left waiting.",
-        image: aiCrm.url,
-      },
-      {
-        title: "AI Data Insights",
-        description: "Dashboards and AI-powered reports that turn your business data into clear, timely decisions.",
-        advantages: "Spot trends early, measure what works, and plan with confidence instead of guesswork.",
-        image: aiInsights.url,
-      },
+      { title: "Social Media Marketing", description: "Content calendars, community management and campaigns across Instagram, LinkedIn and YouTube.", advantages: "Consistent presence, stronger engagement and loyal followers.", image: getSiteMedia("blog240624044117.jpg") },
+      { title: "SEO (Search Engine Optimization)", description: "Technical, on-page and content SEO that lifts your rankings on Google.", advantages: "Steady organic traffic and lasting credibility.", image: getSiteMedia("Search_Engine_Optimization.webp") },
+      { title: "Google Ads / Meta Ads (PPC & Paid Media)", description: "Paid campaigns on Google, Facebook and Instagram, optimised for leads and sales.", advantages: "Measurable ROI and instant visibility.", image: getSiteMedia("google-ads-courses.png") },
+      { title: "360 Marketing", description: "An integrated plan across online and offline channels with one clear brand voice.", advantages: "Every channel working together toward one goal.", image: getSiteMedia("Cover.Search-engine-marketing.jpg") },
+      { title: "Email & WhatsApp Marketing", description: "Automated email and WhatsApp journeys that nurture leads and bring customers back.", advantages: "High open rates and personal, timely conversations.", image: aiChatbots.url },
+      { title: "Conversion Rate Optimization (CRO)", description: "Testing and refining pages and funnels so more visitors take action.", advantages: "More leads from the same traffic.", image: aiInsights.url },
+      { title: "Influencer & Affiliate Marketing", description: "Partnerships with creators and affiliates who speak to your audience.", advantages: "Trusted recommendations and performance-based growth.", image: getSiteMedia("The Wood A.jpg") },
     ],
   },
   {
-    id: "app-development",
-    title: "App Development",
-    eyebrow: "Mobile experiences",
-    icon: Smartphone,
-    intro: "Useful, intuitive mobile applications shaped around the people who use them and the goals your business needs to reach.",
-    cover: appNative.url,
+    id: "brand-creative",
+    title: "Brand & Creative",
+    eyebrow: "Identity & story",
+    icon: Camera,
+    intro: "Strategy, words, visuals and video that make your brand impossible to ignore.",
+    cover: getSiteMedia("video-production-crew.jpg"),
     items: [
-      {
-        title: "Android & iOS Apps",
-        description: "Native mobile apps built for performance, security, and a smooth experience on every device.",
-        advantages: "Fast, reliable apps that feel at home on each platform and are ready for the app stores.",
-        image: appNative.url,
-      },
-      {
-        title: "Cross-Platform Apps",
-        description: "One codebase for Android, iOS, and tablets, so you launch everywhere sooner and maintain less.",
-        advantages: "Lower development cost, quicker launch, and consistent features across all devices.",
-        image: appCross.url,
-      },
-      {
-        title: "App UI/UX Design",
-        description: "Research-led wireframes, prototypes, and polished interfaces designed around real user journeys.",
-        advantages: "Apps people enjoy using, higher retention, and fewer changes after launch.",
-        image: appUiux.url,
-      },
-      {
-        title: "Maintenance & Support",
-        description: "Ongoing updates, performance monitoring, and new features to keep your app healthy as you grow.",
-        advantages: "Fewer crashes, up-to-date compatibility, and a dependable partner after go-live.",
-        image: appSupport.url,
-      },
+      { title: "Branding & Strategies", description: "Positioning, naming and brand strategy that sets you apart.", advantages: "A clear, memorable brand customers trust.", image: getSiteMedia("Pastelli.jpg") },
+      { title: "Content Strategy & Copywriting", description: "Website copy, campaigns and content plans written to persuade.", advantages: "Words that rank, engage and sell.", image: getSiteMedia("marketing-promotional-campaign.jpg") },
+      { title: "Video Production & Motion Graphics", description: "Brand films, reels, explainers and motion graphics from script to screen.", advantages: "Scroll-stopping stories that boost reach.", image: getSiteMedia("video-production-tips.webp") },
+      { title: "Graphic Design & Visual Identity", description: "Logos, colour systems, social creatives and print collateral.", advantages: "A consistent, professional look everywhere.", image: getSiteMedia("il_fullxfull.6607106719_ha19.jpg") },
     ],
   },
 ];
@@ -364,7 +222,7 @@ export default function ServiceCategories() {
       <div className="mx-auto mb-8 max-w-3xl px-5 text-center md:mb-10">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange">What we offer</p>
         <h2 className="text-3xl font-extrabold leading-tight text-brand-cream md:text-5xl">Everything your brand needs to grow</h2>
-        <p className="mt-4 text-base text-brand-cream/65 md:text-lg">Five focused teams, one partner. Pick a service to explore what we do.</p>
+        <p className="mt-4 text-base text-brand-cream/65 md:text-lg">Three focused teams, one partner. Pick a service to explore what we do.</p>
       </div>
       <CategoryNav activeId={activeId} />
       {serviceCategories.map((category, index) => (

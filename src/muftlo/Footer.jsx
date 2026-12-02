@@ -12,6 +12,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { usePageSection } from "@/muftlo/SiteContent";
+import { serviceGroups } from "@/muftlo/services-list";
 
 export default function Footer() {
   const { content: contact } = usePageSection("global", "contact");
@@ -33,6 +34,7 @@ export default function Footer() {
               <p className="flex items-start gap-2">
                 {contact.address}
               </p>
+              {contact.addressTwo && <p className="mt-2">{contact.addressTwo}</p>}
             </div>
 
             <div>
@@ -41,64 +43,23 @@ export default function Footer() {
               </h3>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-blue-400" />
-                {contact.email}
+                <a href={`mailto:${contact.email}`} className="hover:text-blue-400">{contact.email}</a>
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-blue-400" /> {contact.phone}
+                <Phone className="w-4 h-4 text-blue-400" /> <a href={`tel:${String(contact.phone).replace(/[^+\d]/g, "")}`} className="hover:text-blue-400">{contact.phone}</a>
               </p>
             </div>
           </div>
         </div>
 
-        <div>
-          <h2 className="text-lg font-semibold text-white mb-3">
-            Digital Marketing
-          </h2>
-          <ul className="space-y-2 text-sm">
-            <li>Social Media Marketing</li>
-            <li>SEO & SEM</li>
-            <li>Influencer Marketing</li>
-            <li>Brand Strategy</li>
-            <li>Video Campaigns</li>
-          </ul>
-        </div>
-
-        <div>
-          <div>
-            <h2 className="text-lg font-semibold text-white mb-2">
-              Technology Services
-            </h2>
+        {serviceGroups.map((group) => (
+          <div key={group.title}>
+            <h2 className="text-lg font-semibold text-white mb-3">{group.title}</h2>
             <ul className="space-y-2 text-sm">
-              <li>Website Development</li>
-              <li>Landing Pages</li>
-              <li>UI/UX Design</li>
-              <li>Ecommerce Website</li>
+              {group.items.map((item) => <li key={item}><Link href="/services" className="hover:text-blue-400 transition">{item}</Link></li>)}
             </ul>
           </div>
-
-          <h2 className="text-lg font-semibold text-white mb-3 mt-5">
-            Performance Marketing
-          </h2>
-          <ul className="space-y-2 text-sm">
-            <li>Performance Ads</li>
-            <li>Conversion Optimization</li>
-            <li>Analytics & Reporting</li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-lg font-semibold text-white mb-3">
-            Photo & Video Production
-          </h2>
-          <ul className="space-y-2 text-sm">
-            <li>Brand Films & Ad Shoots</li>
-            <li>Product Photography</li>
-            <li>Youtube Videos</li>
-            <li>Podcast</li>
-            <li>Event Coverage</li>
-            <li>Social Media Reels & Shorts</li>
-          </ul>
-        </div>
+        ))}
 
         <div>
           <h2 className="text-lg font-semibold text-white mb-3">Quick Links</h2>
@@ -159,6 +120,7 @@ export default function Footer() {
             >
               <Youtube size={20} />
             </Link>
+            {contact.x && <a href={contact.x} target="_blank" rel="noopener noreferrer" aria-label="X" className="hover:text-blue-400 transition"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>}
           </div>
         </div>
       </div>
