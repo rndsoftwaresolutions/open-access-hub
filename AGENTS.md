@@ -38,3 +38,6 @@ use the editor.
 - Blog posts live as data in `src/muftlo/Blog/blog-data.js` with typed body blocks (p/h2/h3/quote/highlight/image/list); listing and article pages render from it.
 - Admin CMS writes must go through the role-checked server functions in `src/lib/admin.functions.ts`; public content flows through `SiteContentProvider`, and private `site-media/` references are resolved to signed image URLs.
 - Home brands and projects plus Careers sections are page-section collections with code defaults merged under saved content, so the admin can edit, reorder, hide and add items without new tables.
+- Website form responses (interested, contact, career) go to the `inquiries` table only through `submitInquiry` in `src/lib/responses.functions.ts`; the admin Responses section reads them, so no external form services are used.
+- Career openings live in the `job_posts` table, edited from admin "Job posts" and loaded on /careers via `publicJobsQuery`, so jobs can be posted without code changes.
+- Company service names come from `src/muftlo/services-list.js` (footer, form dropdowns) so one list keeps them consistent.

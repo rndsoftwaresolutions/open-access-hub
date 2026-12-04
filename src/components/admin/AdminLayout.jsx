@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, Files, Newspaper, Package, MessageSquareQuote, Images, UserRound, ExternalLink, LogOut, Menu, X, ChevronRight } from "lucide-react";
+import { LayoutDashboard, Files, Newspaper, Package, MessageSquareQuote, Images, UserRound, ExternalLink, LogOut, Menu, X, ChevronRight, Inbox, Briefcase } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminDataProvider, useAdminData } from "./AdminData";
 import rdLogo from "@/assets/rd-logo-transparent.png.asset.json";
 
 const navigation = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, to: "/admin" },
+  { id: "responses", label: "Responses", icon: Inbox },
+  { id: "jobs", label: "Job posts", icon: Briefcase },
   { id: "pages", label: "Pages", icon: Files },
   { id: "blog", label: "Blog stories", icon: Newspaper },
   { id: "products", label: "Products", icon: Package },

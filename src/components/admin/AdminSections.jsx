@@ -4,6 +4,7 @@ import { useAdminData } from "./AdminData";
 import BlogManager from "./BlogManager";
 import ProductManager from "./ProductManager";
 import { PageManager, TestimonialManager, MediaManager, ProfileManager } from "./OtherManagers";
+import { ResponsesManager, JobsManager } from "./ResponsesManagers";
 import { Route } from "@/routes/_authenticated/admin.$section";
 
 export function AdminOverview() {
@@ -19,6 +20,8 @@ export function AdminOverview() {
 
 export function AdminSectionPage() {
   const { section } = Route.useParams();
+  if (section === "responses") return <ResponsesManager />;
+  if (section === "jobs") return <JobsManager />;
   if (section === "pages") return <PageManager />;
   if (section === "blog") return <BlogManager />;
   if (section === "products") return <ProductManager />;

@@ -20,3 +20,7 @@
 - [x] Make home Trusted by Top Brands and Our Projects fully editable in admin.
 - [x] Redesign the complete Careers page with the existing brand theme.
 - [ ] Verify saved home edits and Careers at desktop and phone sizes.
+- [x] Replace old company contact, social and WhatsApp details with R&D Software Solutions data.
+- [x] Store Interested, Contact and Career responses and show them in admin.
+- [x] Admin job posting for the Careers page.
+- [x] Redesign Careers and Products pages.
