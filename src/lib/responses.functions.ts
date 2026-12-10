@@ -17,8 +17,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
   });
 
 export const getPublicJobs = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await createPublicClient().from("job_posts").select("*").eq("published", true).order("sort_order").order("created_at");
-  if (error) return [];
+  const { data, error } = await createPublicClient().from("job_posts").select("*").eq("published", true).order("sort_order").order("created_at").limit(100);
+  if (error) throw new Error("Open roles could not be loaded.");
   return data ?? [];
 });
 

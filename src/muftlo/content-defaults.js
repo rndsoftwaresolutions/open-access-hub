@@ -65,6 +65,11 @@ export const defaultSections = [
       eyebrow: "All products",
       title: "Pick the tool your team needs",
       description: "Every product comes with setup help, training for your team and support from the R&D crew.",
+      heroEyebrow: "The R&D product studio",
+      heroTitle: "Less busywork.",
+      heroAccent: "More business.",
+      heroDescription: "Thoughtful software for the work that keeps your company moving — designed to feel clear from day one.",
+      heroCta: "Explore the products",
     },
   },
   {

@@ -24,3 +24,4 @@
 - [x] Store Interested, Contact and Career responses and show them in admin.
 - [x] Admin job posting for the Careers page.
 - [x] Redesign Careers and Products pages.
+- [x] Re-art-direct Careers and Products with bespoke editorial layouts and custom product visuals; verify desktop and phone.
