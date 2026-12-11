@@ -25,3 +25,4 @@
 - [x] Admin job posting for the Careers page.
 - [x] Redesign Careers and Products pages.
 - [x] Re-art-direct Careers and Products with bespoke editorial layouts and custom product visuals; verify desktop and phone.
+- [ ] Match Careers to the uploaded workplace reference and rebuild every product detail page with the uploaded dashboard-led design; verify desktop, phone and application flow.
