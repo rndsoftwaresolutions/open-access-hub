@@ -8,9 +8,9 @@ export async function assertAdmin(client: SupabaseClient<Database>, userId: stri
   if (error || !data) throw new Error("Administrator access required");
 }
 
-type SectionInput = { id?: string; page: string; section: string; title: string; content: Json; published: boolean; sort_order: number };
+type SectionInput = { id?: string; page: string; section: string; title: string; content: NonNullable<Json>; published: boolean; sort_order: number };
 type BlogInput = { id?: string; slug: string; category: string; title: string; excerpt: string; date: string; cover: string; author: string; read_time: string; body: Json[]; faq: Json[]; seo_description: string; published: boolean; sort_order: number };
-type ProductInput = { id?: string; slug: string; name: string; badge: string; tagline: string; summary: string; description: string; cover: string; tags: string[]; stats: Json[]; features: Json[]; audience: string[]; presentation: Json; published: boolean; sort_order: number };
+type ProductInput = { id?: string; slug: string; name: string; badge: string; tagline: string; summary: string; description: string; cover: string; tags: string[]; stats: Json[]; features: Json[]; audience: string[]; presentation: NonNullable<Json>; published: boolean; sort_order: number };
 type TestimonialInput = { id?: string; quote: string; name: string; title: string; company: string; company_logo: string; avatar: string; published: boolean; sort_order: number };
 
 export const getAdminData = createServerFn({ method: "GET" })
